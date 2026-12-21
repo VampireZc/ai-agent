@@ -1,0 +1,44 @@
+# ===== 环境变量 / 密钥（禁止提交）=====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_ed25519
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ===== 日志 / 本地数据库 =====
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# ===== PyCharm / IntelliJ 本地配置 =====
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources.xml
+.idea/dataSources.local.xml
+.idea/httpRequests/
+
+# ===== 系统文件 =====
+.DS_Store
