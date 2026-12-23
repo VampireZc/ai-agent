@@ -72,12 +72,35 @@ class UserInfoSettings(EnvSettings):
     u_name: str = Field(alias="USER_NAME")
     u_pass: str = Field(alias="USER_PASSWORD")
 
+# rag相关配置
+class RagInfoSettings(EnvSettings):
+    miner_token: str = Field(alias="MINER_KEY")
+
+# 阿里云配置
+class DashScopeSettings(EnvSettings):
+    api_key: str = Field(alias="DASH_SCOPE_API_KEY")
+    api_base_url: str = Field(alias="DASH_SCOPE_API_BASE_URL")
+
+#MilVus配置
+class MilvusSettings(EnvSettings):
+    host: str = Field(alias="MILVUS_HOST", default="localhost")
+    port: int = Field(alias="MILVUS_PORT", default=19530)
+    name: str = Field(alias="MILVUS_NAME", default="insurance")
+
+    @computed_field
+    @property
+    def milvus_url(self) -> str:
+        return f"http://{self.host}:{self.port}"
+
 class Settings(BaseSettings):
     app: AppSettings = Field(default_factory=AppSettings)
     db: DatabaseSettings = Field(default_factory=DatabaseSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)
     user_info: UserInfoSettings = Field(default_factory=UserInfoSettings)
+    rag_info: RagInfoSettings = Field(default_factory=RagInfoSettings)
+    dash_scope: DashScopeSettings = Field(default_factory=DashScopeSettings)
+    milvus: MilvusSettings = Field(default_factory=MilvusSettings)
 
 # 项目启动直接初始化
 settings = Settings()
