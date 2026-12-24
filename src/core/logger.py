@@ -7,7 +7,7 @@ from typing import Any
 import structlog
 
 
-def configure_logging(level: str = "INFO") -> None:
+def configure_logging(level: str = "DEBUG") -> None:
     """配置彩色控制台日志。"""
 
     log_level = _log_level(level)

@@ -3,9 +3,13 @@ from decimal import Decimal
 from fastapi.encoders import jsonable_encoder
 from langchain_core.tools import tool
 
+from src.rag.models import ParentChunk
 from src.infra.database import AsyncSessionFactory
 from src.modules.product.models import Products
 from src.modules.product.service import ProductService
+from src.core.logger import get_logger
+logger = get_logger(__name__)
+
 
 @tool
 async def query_conditions_products(
@@ -28,5 +32,40 @@ async def query_conditions_products(
             premium_min=premium_min,
             limit_per_category=limit_per_category
         )
+        logger.info("查询工具指定产品", products=products)
         return jsonable_encoder(products)
 
+
+@tool
+async def query_product_clause(
+    query: str,
+    k: int,
+    product_id: int
+):
+    """查询指定保险产品的条款内容。
+
+        Args:
+            query: 需要从保险条款中查询的问题。
+            product_id: 保险产品ID。
+        """
+    logger.info("调用工具保险条款查询", query=query, product_id=product_id, k=k)
+    from src.rag import retriever
+    chunk: list[ParentChunk] = await retriever.retriever(
+        query=query,
+        k=k,
+        product_id=product_id
+    )
+    logger.info("返回结果chunk", chunk=chunk)
+    if not chunk:
+        return "未找到相关保险条款"
+
+    # 返回结果
+    result = [
+        {
+            "section_path": chunk.section_path,
+            "content": chunk.content
+        }
+        for chunk in chunk
+    ]
+    logger.info("返回结果result", result=result)
+    return jsonable_encoder(result)

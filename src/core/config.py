@@ -102,7 +102,7 @@ class Settings(BaseSettings):
     dash_scope: DashScopeSettings = Field(default_factory=DashScopeSettings)
     milvus: MilvusSettings = Field(default_factory=MilvusSettings)
     resources_dir: Path = (
-        Path(__file__).resolve().parents[2] / "notebooks" / "Day02" / "resources"
+        Path(__file__).resolve().parents[2] / "notebooks" / "Day02" / "resources" / "kb"
     )
 
 # 项目启动直接初始化

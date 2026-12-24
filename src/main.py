@@ -18,6 +18,7 @@ async def post_construct(app: FastAPI):
     logger.info("应用启动")
     from src.infra.database import check_database, close_session
     from src.infra.checkpointer import init_checkpoint_pool, close_checkpoint_pool
+    from src.rag import close_rag
     try:
         # 初始化数据库连接
         await check_database()
@@ -30,6 +31,8 @@ async def post_construct(app: FastAPI):
     finally:
         await close_session()
         await close_checkpoint_pool()
+        # 关闭RAG组件
+        close_rag()
         logger.info("应用关闭")
 
 app = FastAPI(

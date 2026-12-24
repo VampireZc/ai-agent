@@ -67,6 +67,7 @@ class RAGPipeline:
 
 
     async def init(self, product: Products) -> None:
+        logger.info("开始初始化RAG管道")
         # 获取优化后的md
         markdown =  self._optimize_markdown(product.clause_name)
 

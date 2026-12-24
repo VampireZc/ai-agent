@@ -43,7 +43,7 @@ async def main()-> None:
         products = await find_all_products()
         for pro in products:
             logger.info(f"开始处理保险产品: {pro.id}, {pro.name}")
-            # 初始化RAGPipeline
+           # 初始化RAGPipeline
             await pipeline.init(pro)
 
     finally:

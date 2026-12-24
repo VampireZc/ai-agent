@@ -5,10 +5,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.expression import delete
 
-from src.core.logger import get_logger
 from src.rag.models import RagParentChunk
 from .models import ParentChunk
 
+from src.core.logger import get_logger
 logger = get_logger(__name__)
 
 
@@ -64,9 +64,9 @@ class ParentChunkRepository:
         )
         return chunk.scalar_one_or_none()
 
-    async def insurance_get_by_ids(self, chunk_ids: list[uuid.UUID]) -> Sequence[ParentChunk]:
+    async def insurance_get_by_ids(self, ids: list[str]) -> Sequence[ParentChunk]:
         """按多个 ID 批量查询保险父切片"""
-        result = await self.session.execute(
-            select(ParentChunk).where(ParentChunk.id.in_(chunk_ids))
+        result = await self.session.scalars(
+            select(ParentChunk).where(ParentChunk.id.in_(ids))
         )
-        return result.scalars().all()
+        return result.all()

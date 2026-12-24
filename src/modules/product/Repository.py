@@ -39,6 +39,12 @@ class ProductRepository:
         logging.info("查询产品列表成功")
         return rows.scalars().all() , total.scalar_one()
 
+    # 查询所有的
+    async def get_all_products(self)-> list[Products]:
+        rows = await self.session.execute(select(Products))
+        logging.info("查询所有产品成功")
+        return rows.scalars().all()
+
     # 查询指定数量的产品
     async def get_product_by_limit(
         self,
@@ -59,6 +65,5 @@ class ProductRepository:
             )
             .limit(limit)
         )
-        logging.info("查询指定数量的产品成功")
         return category_.scalars().all()
 
