@@ -1,6 +1,7 @@
 from decimal import Decimal
 from typing import Any, Sequence
 
+from distro import like
 from sqlalchemy import select, func, Result
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.modules.product.models import Products
@@ -15,11 +16,14 @@ class ProductRepository:
         self,
         page: int = 1,
         page_size: int = 5,
-        category: str | None = None
+        category: str | None = None,
+        id: int | None = None,
     )-> tuple[Sequence[Products], int]:
         conditions = [Products.status == 'active'] #默认条件
         if category:
             conditions.append(Products.category == category)
+        if id:
+            conditions.append(Products.id == id)
 
         rows = await self.session.execute(  # 开始查询列表
             select(Products)

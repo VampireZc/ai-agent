@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from src.core.config import settings
-from src.core.logging import get_logger
+from src.core.logger import get_logger
 logger = get_logger(__name__)
 
 # 1、判断数据库的URL是否为空

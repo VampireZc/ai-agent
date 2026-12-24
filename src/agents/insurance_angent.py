@@ -5,7 +5,7 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 
 from agents.tools import query_conditions_products
 from src.core.config import settings
-from src.core.logging import get_logger
+from src.core.logger import get_logger
 
 logger = get_logger(__name__)
 

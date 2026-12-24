@@ -6,7 +6,7 @@ from starlette.responses import JSONResponse
 from src.core.exceptions import ApplicationError
 from src.agents.insurance_angent import init_chat_agent
 from src.core.config import settings # 获取配置信息
-from src.core.logging import get_logger, configure_logging # 配置日志
+from src.core.logger import get_logger, configure_logging # 配置日志
 import uvicorn
 
 configure_logging(settings.logging.level) # 设置日志的级别

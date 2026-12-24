@@ -2,7 +2,7 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 
-from src.core.logging import get_logger
+from src.core.logger import get_logger
 from src.core.config import settings
 
 logger = get_logger(__name__)

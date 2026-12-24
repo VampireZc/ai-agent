@@ -101,6 +101,9 @@ class Settings(BaseSettings):
     rag_info: RagInfoSettings = Field(default_factory=RagInfoSettings)
     dash_scope: DashScopeSettings = Field(default_factory=DashScopeSettings)
     milvus: MilvusSettings = Field(default_factory=MilvusSettings)
+    resources_dir: Path = (
+        Path(__file__).resolve().parents[2] / "notebooks" / "Day02" / "resources"
+    )
 
 # 项目启动直接初始化
 settings = Settings()
