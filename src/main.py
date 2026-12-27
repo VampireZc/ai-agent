@@ -2,9 +2,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from starlette.responses import JSONResponse
-
+from src.agents.main_graph import init_graph
 from src.core.exceptions import ApplicationError
-from src.agents.insurance_angent import init_chat_agent
+from src.agents.init_angent import init_chat_agent
 from src.core.config import settings # 获取配置信息
 from src.core.logger import get_logger, configure_logging # 配置日志
 import uvicorn
@@ -25,7 +25,8 @@ async def post_construct(app: FastAPI):
         # 初始化检查点池
         checkpointer = await init_checkpoint_pool()
         # 初始智能体
-        app.state.agent = await init_chat_agent(checkpointer)
+        # app.state.agent = await init_chat_agent(checkpointer)
+        app.state.agent = await init_graph(checkpointer)
 
         yield
     finally:

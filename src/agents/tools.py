@@ -61,7 +61,7 @@ async def query_product_clause(
 
     # 返回结果
     sources = {
-        f"""ref-{i: 03d}""": {
+        f"""ref-{i:03d}""": {
             "product_id": chunk.product_id,
             "clause_name": chunk.clause_name,
             "section_path": chunk.section_path,

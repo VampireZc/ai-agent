@@ -21,7 +21,7 @@ SYSTEM_PROMPT = """
 """
 
 
-async def init_chat_agent(checkpointer: AsyncPostgresSaver)-> CompiledStateGraph:
+async def init_chat_agent()-> CompiledStateGraph:
     # 初始化模型
     # model = init_chat_model(
     #     model=settings.llm.chat_model,
@@ -44,7 +44,7 @@ async def init_chat_agent(checkpointer: AsyncPostgresSaver)-> CompiledStateGraph
         model,
         tools,
         system_prompt= SYSTEM_PROMPT,
-        checkpointer= checkpointer
+        checkpointer= True
 
     )
     logger.info("智能体初始化完成~")
