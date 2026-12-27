@@ -45,7 +45,7 @@ class IntentRouter:
                 return response_by_social_intent(social_intent)
 
             # 基于模型的意图识别
-            result: RouterResult =await self.model.invoke([
+            result: RouterResult = await self.model.ainvoke([
                 SystemMessage(content=SYSTEM_PROMPT),
                 HumanMessage(f"历史对话信息：{context}\n用户本轮消息：{query}\n"),
             ])
