@@ -3,8 +3,6 @@ from fastapi import Header, Depends, Request
 from typing import Annotated
 
 from fastapi.sse import EventSourceResponse
-from langgraph.graph.state import CompiledStateGraph
-
 from src.infra.database import AsyncSession, get_session
 from .service import ChatAgentService
 

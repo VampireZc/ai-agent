@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from fastapi.encoders import jsonable_encoder
 from langchain_core.tools import tool
-
+from langgraph.config import get_stream_writer
 from src.rag.models import ParentChunk
 from src.infra.database import AsyncSessionFactory
 from src.modules.product.models import Products
@@ -60,12 +60,18 @@ async def query_product_clause(
         return "未找到相关保险条款"
 
     # 返回结果
-    result = [
-        {
+    sources = {
+        f"""ref-{i: 03d}""": {
+            "product_id": chunk.product_id,
+            "clause_name": chunk.clause_name,
             "section_path": chunk.section_path,
-            "content": chunk.content
+            "content": chunk.content,
         }
-        for chunk in chunk
-    ]
-    logger.info("返回结果result", result=result)
-    return jsonable_encoder(result)
+        for i, chunk in enumerate(chunk,start=1)
+    }
+
+    writer = get_stream_writer()
+    writer({"type": "additional_info", "data": sources})
+
+    logger.info("返回结果result", result=sources)
+    return jsonable_encoder(sources)
