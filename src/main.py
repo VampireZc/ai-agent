@@ -48,10 +48,14 @@ app = FastAPI(
 from src.modules.product.router import router as product_router
 from src.modules.chat.router import router as chat_router
 from src.modules.chat_agent.router import router as chat_agent_router
+from src.modules.auth.router import router as auth_router
 
 app.include_router(product_router) # 获取产品列表路由
 app.include_router(chat_router) # 获取会话列表路由
 app.include_router(chat_agent_router) # 对话接口
+app.include_router(auth_router) # 登录注册接口
+
+
 
 
 @app.get('/healthy',summary="检查服务是否健康")

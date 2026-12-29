@@ -57,7 +57,11 @@ class DatabaseSettings(EnvSettings):
     def checkpoint_url(self) -> str:
         return self.build_url("postgresql")
 
-
+class JwtSettings(EnvSettings):
+    """JWT相关设置"""
+    secret_key: str = Field(alias="JWT_SECRET_KEY")
+    algorithm: str = Field(alias="JWT_ALGORITHM", default="HS256")
+    expire_minutes: int = Field(alias="JWT_EXPIRE_MINUTES", default=60 * 24)
 
 class LLMSettings(EnvSettings):
     """模型相关配置"""
@@ -102,6 +106,7 @@ class Settings(BaseSettings):
     rag_info: RagInfoSettings = Field(default_factory=RagInfoSettings)
     dash_scope: DashScopeSettings = Field(default_factory=DashScopeSettings)
     milvus: MilvusSettings = Field(default_factory=MilvusSettings)
+    jwt: JwtSettings = Field(default_factory=JwtSettings)
     resources_dir: Path = (
         Path(__file__).resolve().parents[2] / "notebooks" / "Day02" / "resources" / "kb"
     )
