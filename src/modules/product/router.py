@@ -3,8 +3,8 @@ from decimal import Decimal
 from fastapi import APIRouter, Depends
 from fastapi.params import Query
 
-from src.Common.func_models import get_service
-from src.Common.schemas import PageResult
+from src.common.func_models import get_service
+from src.common.schemas import PageResult
 from src.modules.product.schemas import ProductResponse
 from src.modules.product.service import ProductService
 

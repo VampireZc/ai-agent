@@ -1,12 +1,15 @@
+import time
 from contextlib import asynccontextmanager
+from uuid import uuid4
 
+import structlog.contextvars
 from fastapi import FastAPI
 from starlette.responses import JSONResponse
 from src.agents.main_graph import init_graph
 from src.core.exceptions import ApplicationError
-from src.agents.init_angent import init_chat_agent
 from src.core.config import settings # 获取配置信息
 from src.core.logger import get_logger, configure_logging # 配置日志
+from fastapi import Request
 import uvicorn
 
 configure_logging(settings.logging.level) # 设置日志的级别
@@ -62,6 +65,26 @@ async def application_error_handler(request, exc: ApplicationError):
         status_code=exc.status_code,
         content={"code": exc.code, "message": exc.message},
     )
+
+# 日志中间件
+@app.middleware("http")
+async def logging_context_middleware(request: Request, call_next):
+    logger.info(f"请求信息：{request.method} {request.url}")
+    request_id = request.headers.get("X-Request-Id") or uuid4().hex[:8]
+    structlog.contextvars.clear_contextvars() # 清空上下文变量
+    structlog.contextvars.bind_contextvars( # 绑定上下文变量
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path
+    )
+    try:
+        response = await call_next(request)
+        response.headers["X-Request-Id"] = request_id
+        logger.info(f"请求完成：{request.method} {request.url}")
+    finally:
+        structlog.contextvars.clear_contextvars() # 清空上下文变量
+
+    return response
 
 # 启动应用
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ from uuid import UUID,uuid4
 from sqlalchemy import Uuid, BigInteger, String, DateTime, text
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
-from src.Common.models import Base, CreateAtMixin, UpdateAtMixin
+from src.common.models import Base, CreateAtMixin, UpdateAtMixin
 
 
 class ChatThreads(Base, CreateAtMixin, UpdateAtMixin):

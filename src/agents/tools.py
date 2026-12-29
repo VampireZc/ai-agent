@@ -39,8 +39,8 @@ async def query_conditions_products(
 @tool
 async def query_product_clause(
     query: str,
-    k: int,
-    product_id: int
+    product_id: int,
+    k: int = 3,
 ):
     """查询指定保险产品的条款内容。
 

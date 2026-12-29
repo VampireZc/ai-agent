@@ -1,4 +1,3 @@
-import logging
 from uuid import uuid4
 
 from langchain.chat_models import init_chat_model

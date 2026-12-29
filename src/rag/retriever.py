@@ -27,7 +27,7 @@ class ParentChunkRetriever:
     def __init__(self, vector_store: Milvus):
         self.vector_store = vector_store
 
-    async def retriever(self, query: str, product_id: int, k: int = 5) -> list[ParentChunk]:
+    async def retriever(self, query: str, product_id: int, k: int = 3) -> list[ParentChunk]:
         child_chunks = await self.vector_store.asimilarity_search(
             query,
             k,
@@ -51,7 +51,11 @@ class ParentChunkRetriever:
             repo = ParentChunkRepository(session)
             parent_chunks = await repo.insurance_get_by_ids(list(parent_ids))
 
+        if not len(parent_chunks) == 0:
+            return []
+
         logger.info("召回的父切片", parent_chunks=parent_chunks)
+
         parent_map = {
             str(parent.id): parent
             for parent in parent_chunks

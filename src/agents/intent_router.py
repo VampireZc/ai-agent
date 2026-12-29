@@ -17,7 +17,7 @@ intent只能从以下选项中选择：
 - claim：报案、理赔责任、理赔材料、理赔流程和理赔进度
 - human_handoff：投诉、高风险问题或用户明确要求人工服务
 - chitchat：与保险业务无关的普通聊天
-- fallback：无法判断用户意图
+- feedback：无法判断用户意图
 """.strip()
 
 class IntentRouter:

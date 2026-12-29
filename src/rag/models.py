@@ -4,7 +4,7 @@ from sqlalchemy import Text, Uuid, ARRAY, text, BigInteger, String
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 
-from src.Common.models import Base, CreateAtMixin
+from src.common.models import Base, CreateAtMixin
 
 
 class RagParentChunk(Base, CreateAtMixin):

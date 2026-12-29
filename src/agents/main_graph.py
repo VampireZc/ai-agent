@@ -5,7 +5,7 @@ from langgraph.types import Command
 from src.core.logger import get_logger
 from .intent_router import router
 from .chitchat import init_chitchat_agent
-from .init_angent import init_chat_agent
+from .init_agent import init_chat_agent
 
 from .schemas import InsuranceAgentState, Intent
 

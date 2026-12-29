@@ -3,8 +3,8 @@ import logging
 from langchain_community.embeddings import DashScopeEmbeddings
 from langchain_milvus import Milvus, BM25BuiltInFunction
 
-from infra.database import AsyncSessionFactory,close_session
-from src.modules.product.Repository import ProductRepository
+from src.infra.database import AsyncSessionFactory,close_session
+from src.modules.product.repository import ProductRepository
 from src.core.config import settings
 from src.modules.product.models import Products
 from src.rag.pipeline import RAGPipeline

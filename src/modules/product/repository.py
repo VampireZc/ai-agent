@@ -1,11 +1,11 @@
 from decimal import Decimal
 from typing import Any, Sequence
 
-from distro import like
 from sqlalchemy import select, func, Result
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.modules.product.models import Products
-import logging
+from src.core.logger import get_logger
+logger = get_logger(__name__)
 
 class ProductRepository:
     def __init__(self, session: AsyncSession):
@@ -36,13 +36,13 @@ class ProductRepository:
         total = await self.session.execute(
             select(func.count()).select_from(Products).where(*conditions)
         )
-        logging.info("查询产品列表成功")
+        logger.info("查询产品列表成功")
         return rows.scalars().all() , total.scalar_one()
 
     # 查询所有的
     async def get_all_products(self)-> list[Products]:
         rows = await self.session.execute(select(Products))
-        logging.info("查询所有产品成功")
+        logger.info("查询所有产品成功")
         return rows.scalars().all()
 
     # 查询指定数量的产品

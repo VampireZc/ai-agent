@@ -5,7 +5,7 @@ from sqlalchemy import Result
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.modules.product.models import Products
-from src.modules.product.Repository import ProductRepository
+from src.modules.product.repository import ProductRepository
 
 
 class ProductService:

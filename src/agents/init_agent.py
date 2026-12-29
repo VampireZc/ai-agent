@@ -1,9 +1,8 @@
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
-from langgraph.graph.state import CompiledStateGraph, logger
-from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from langgraph.graph.state import CompiledStateGraph
 
-from agents.tools import query_conditions_products, query_product_clause
+from src.agents.tools import query_conditions_products, query_product_clause
 from src.core.config import settings
 from src.core.logger import get_logger
 

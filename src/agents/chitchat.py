@@ -7,7 +7,7 @@ from langgraph.graph import StateGraph
 
 from src.core.logger import get_logger
 
-from agents.schemas import InsuranceAgentState
+from src.agents.schemas import InsuranceAgentState
 from src.core.config import settings
 logger = get_logger(__name__)
 

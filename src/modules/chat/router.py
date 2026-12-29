@@ -3,10 +3,10 @@ from uuid import UUID
 
 from langgraph.graph.state import CompiledStateGraph
 
-from infra.database import get_session, AsyncSession
+from src.infra.database import get_session, AsyncSession
 from .service import chat_service
 from fastapi import APIRouter, Header, Depends, Request
-from src.Common.func_models import get_service
+from src.common.func_models import get_service
 from .schemas import chat_vo, chat_dto, chat_response
 
 router = APIRouter(prefix="/api/v1/chat-threads", tags=["会话管理接口"])

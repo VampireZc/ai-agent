@@ -5,7 +5,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
-from src.Common.schemas import BaseSchema
+from src.common.schemas import BaseSchema
 
 
 # 请求参数

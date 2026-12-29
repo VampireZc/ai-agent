@@ -4,7 +4,7 @@ from typing import Optional
 from sqlalchemy import BigInteger, String, text, Text, ARRAY, Numeric
 from sqlalchemy.orm import Mapped, mapped_column
 # 继承共用逻辑
-from src.Common.models import Base, CreateAtMixin, UpdateAtMixin
+from src.common.models import Base, CreateAtMixin, UpdateAtMixin
 class Products(Base, CreateAtMixin, UpdateAtMixin):
     __tablename__ = 'products'
 

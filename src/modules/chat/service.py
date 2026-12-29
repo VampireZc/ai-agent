@@ -34,7 +34,7 @@ class chat_service:
         user_id: int
     )-> chat_response:
 
-        isValid = self.chat_repo.check_chat_by_user(chat_id, user_id)
+        isValid = await self.chat_repo.check_chat_by_user(chat_id, user_id)
         if isValid is False:
             raise ChatThreadNotFoundError
 
@@ -67,7 +67,7 @@ class chat_service:
 
     # 删除会话
     async def delete_chat(self, chat_id: str, user_id: int) -> int:
-        isValid = self.chat_repo.check_chat_by_user(chat_id, user_id)
+        isValid = await self.chat_repo.check_chat_by_user(chat_id, user_id)
         if isValid is False:
             raise ChatThreadNotFoundError
 
